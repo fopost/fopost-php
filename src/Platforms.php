@@ -16,6 +16,7 @@ final class Platforms
     public const ALL = [
         'twitter',
         'linkedin',
+        'linkedin-page',
         'facebook',
         'instagram',
         'instagram-business',

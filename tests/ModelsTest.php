@@ -50,6 +50,7 @@ final class ModelsTest extends BaseTestCase
     {
         $this->assertContains('bluesky', Platforms::ALL);
         $this->assertContains('instagram-business', Platforms::ALL);
+        $this->assertContains('linkedin-page', Platforms::ALL);
         $this->assertContains('pending_approval', Platforms::POST_STATUSES);
     }
 }
