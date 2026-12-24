@@ -4,6 +4,8 @@ All notable changes to `fopost/sdk` are documented here.
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-25
+
 ### Changed
 
 - **Breaking:** `$client->ads()->uploadConversions()` returns a `ConversionUploadResult`
@@ -58,40 +60,6 @@ All notable changes to `fopost/sdk` are documented here.
 - Every one of these is an X API call metered to the workspace; a spent X balance is a 402
   `platform_balance_spent`. An X account connected before this release must be reconnected for
   repost, bookmark and follow, and answers 409 `reconnect_required` until then.
-
-### Removed
-
-- **Breaking:** the `state`, `platform` and `q` filters on `$client->inbox()->list()`,
-  `threads()` and `conversations()`, and the `unanswered` sort. Filter with `status` and
-  `accountId`; `sort` is `newest` or `oldest`. Positional callers should switch to named
-  arguments, since the parameter order changed.
-- **Breaking:** `$client->blog()` (`/blog`: settings, website secret and test, keywords and
-  articles), the `Blog` constants class, the `BlogSettings`, `BlogSettingsUpdate`, `BlogPlanRun`,
-  `BlogWebsiteTest`, `BlogKeyword`, `BlogArticle`, `BlogArticleFull`, `BlogArticleImage` and
-  `BlogArticleWebhookPayload` models, and `WebhookEvent::article()`. The API no longer serves
-  them; articles are ordinary posts. `$client->blogs()` is unchanged.
-- **Breaking:** the ads campaign tree and network objects: `accountTree()`, `createCampaign()`,
-  `campaign()`, `updateCampaign()`, `deleteCampaign()`, `duplicateCampaign()`, `createAdSet()`,
-  `adSet()`, `updateAdSet()`, `deleteAdSet()`, `duplicateAdSet()`, `createNetworkAd()`,
-  `networkAd()`, `updateNetworkAd()`, `deleteNetworkAd()` and `duplicateNetworkAd()`, with the
-  `AdAccountTree`, `AdCampaign`, `AdSet` and `NetworkAd` models. The API no longer serves them.
-  `bulkSetStatus()` and the `$client->ads()` methods on `/ads` and `/ads/{id}` are unchanged.
-- **Breaking:** creatives (`creatives()`, `createCreative()`, `creative()`, `deleteCreative()` and
-  `AdCreative`), product catalogs (`catalogs()`, `createCatalog()`, `getCatalog()`,
-  `updateCatalog()`, `deleteCatalog()`, `catalogProducts()`, `writeCatalogProducts()`,
-  `productFeeds()`, `createProductFeed()`, `deleteProductFeed()`, `feedUploads()`,
-  `startFeedUpload()`, `productSets()`, `createProductSet()`, `updateProductSet()`,
-  `deleteProductSet()` and their models) and the Ad Library (`library()`, `AdLibraryPage`,
-  `AdLibraryEntry`). The API no longer serves them.
-- **Breaking:** the Google keyword, search term, negative keyword list, asset, asset group,
-  recommendation and optimization score methods on `$client->ads()->google()`, with their
-  `Google*` models. Bid strategies, the ad schedule, Local Services leads, conversions and
-  `query()` are unchanged.
-
-## 0.4.0 - 2026-10-18
-
-### Added
-
 - `$client->queue()` wraps the posting queue: `listSlots`, `createSlot`, `updateSlot`,
   `deleteSlot`, `next` and `preview`, with `QueueSlot`, `QueueMove`, `QueueSlotUpdate` and
   `QueueSlotDeletion`. `posts()->create()` and `update()` take `schedule: 'queue'`.
@@ -124,6 +92,35 @@ All notable changes to `fopost/sdk` are documented here.
 - `$client->media()->upload()` sends files through the API in one multipart request;
   `list()` pages through the library and `delete()` removes a file. `MediaAsset` carries every
   library field (`mimeType`, `tags`, `brandRole`, `hasPersonConsent`, `share`, ...).
+
+### Removed
+
+- **Breaking:** the `state`, `platform` and `q` filters on `$client->inbox()->list()`,
+  `threads()` and `conversations()`, and the `unanswered` sort. Filter with `status` and
+  `accountId`; `sort` is `newest` or `oldest`. Positional callers should switch to named
+  arguments, since the parameter order changed.
+- **Breaking:** `$client->blog()` (`/blog`: settings, website secret and test, keywords and
+  articles), the `Blog` constants class, the `BlogSettings`, `BlogSettingsUpdate`, `BlogPlanRun`,
+  `BlogWebsiteTest`, `BlogKeyword`, `BlogArticle`, `BlogArticleFull`, `BlogArticleImage` and
+  `BlogArticleWebhookPayload` models, and `WebhookEvent::article()`. The API no longer serves
+  them; articles are ordinary posts. `$client->blogs()` is unchanged.
+- **Breaking:** the ads campaign tree and network objects: `accountTree()`, `createCampaign()`,
+  `campaign()`, `updateCampaign()`, `deleteCampaign()`, `duplicateCampaign()`, `createAdSet()`,
+  `adSet()`, `updateAdSet()`, `deleteAdSet()`, `duplicateAdSet()`, `createNetworkAd()`,
+  `networkAd()`, `updateNetworkAd()`, `deleteNetworkAd()` and `duplicateNetworkAd()`, with the
+  `AdAccountTree`, `AdCampaign`, `AdSet` and `NetworkAd` models. The API no longer serves them.
+  `bulkSetStatus()` and the `$client->ads()` methods on `/ads` and `/ads/{id}` are unchanged.
+- **Breaking:** creatives (`creatives()`, `createCreative()`, `creative()`, `deleteCreative()` and
+  `AdCreative`), product catalogs (`catalogs()`, `createCatalog()`, `getCatalog()`,
+  `updateCatalog()`, `deleteCatalog()`, `catalogProducts()`, `writeCatalogProducts()`,
+  `productFeeds()`, `createProductFeed()`, `deleteProductFeed()`, `feedUploads()`,
+  `startFeedUpload()`, `productSets()`, `createProductSet()`, `updateProductSet()`,
+  `deleteProductSet()` and their models) and the Ad Library (`library()`, `AdLibraryPage`,
+  `AdLibraryEntry`). The API no longer serves them.
+- **Breaking:** the Google keyword, search term, negative keyword list, asset, asset group,
+  recommendation and optimization score methods on `$client->ads()->google()`, with their
+  `Google*` models. Bid strategies, the ad schedule, Local Services leads, conversions and
+  `query()` are unchanged.
 
 ## 0.3.0 - 2026-10-18
 
