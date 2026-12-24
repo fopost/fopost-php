@@ -15,6 +15,7 @@ All notable changes to `fopost/sdk` are documented here.
 
 ### Added
 
+- `linkedin-page` in `Platforms::ALL`.
 - `$client->designs()` over `/designs` (`posts` scope): `list()`, `create()`, `get()`, `update()`,
   `delete()`, `versions()`, `restoreVersion()`, `duplicate()`, `export()`, `bulk()`, `posts()`,
   `fromPost()` and `textToSlides()` (also `ai` scope), with `Design`, `DesignVersion`,
